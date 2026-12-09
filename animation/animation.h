@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 typedef struct{
-    uint8_t frame[8];
+    uint8_t frame[8][4];
     uint16_t durationms;
 } animationFrame;
 

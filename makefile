@@ -11,7 +11,7 @@ CPU = -mcpu=cortex-m3 -mthumb
 CFLAGS = $(CPU) \
          -std=gnu23 \
          -Wall -Wextra \
-         -O0 -g3 \
+         -O2 -g3 \
          -ffunction-sections \
          -fdata-sections \
          -DSTM32F103xB \

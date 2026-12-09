@@ -3,6 +3,10 @@
 #include "matrix.h"
 
 static uint8_t col = 0;
+static uint8_t bitplane_ticks = 0;
+static uint8_t current_bitplane = 0;
+
+static uint8_t system_ms_counter = 0;
 volatile uint32_t system_ms = 0;
 
 void TIM2_IRQHandler(void)
@@ -11,10 +15,28 @@ void TIM2_IRQHandler(void)
     {
         TIM2->SR &= ~TIM_SR_UIF;
 
-        matrix_scan_col(col);
-        col = (col + 1) & 7;
+        system_ms_counter++;
+        if (system_ms_counter >= 10)
+        {
+            system_ms++;
+            system_ms_counter = 0;
+        }
 
-        system_ms++;
+        matrix_scan_col(col, current_bitplane); // every 100us so one colum acroos 4 bitplanes takes 100us*15 = 1.5ms
+
+        bitplane_ticks++; // increments every 100us
+
+        if (bitplane_ticks >= (1U << current_bitplane))
+        {
+            bitplane_ticks = 0;
+            current_bitplane++;
+
+            if (current_bitplane >= 4)
+            {
+                current_bitplane = 0;
+                col = (col + 1) & 7;
+            }
+        }
     }
 }
 
@@ -26,7 +48,7 @@ void timer_init(void)
     TIM2->DIER = 0;
 
     TIM2->PSC = 7;
-    TIM2->ARR = 999;
+    TIM2->ARR = 99;
     TIM2->CNT = 0;
 
     TIM2->EGR = TIM_EGR_UG;
