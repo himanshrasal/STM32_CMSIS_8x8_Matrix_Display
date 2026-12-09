@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "stm32f103xb.h"
+#include <stm32f103xb.h>
 
 /* 74HC595 connections */
 #define SR_DS (1U << 0)     // PB0
@@ -25,7 +25,7 @@ void matrix_init()
     GPIOB->BSRR = SR_LATCH;
 }
 
-void matrix_clear()
+void framebuffer_clear()
 {
     for (uint8_t i = 0; i < 8; i++)
     {
@@ -65,7 +65,7 @@ void matrix_scan_col(uint8_t col)
     GPIOA->BSRR = columnData;
 }
 
-void matrix_set_pixel(uint8_t x, uint8_t y, uint8_t state)
+void framebuffer_set_pixel(uint8_t x, uint8_t y, uint8_t state)
 {
     if (x >= 8 || y >= 8)
     {
@@ -86,7 +86,7 @@ void framebuffer_draw(const uint8_t frame[8])
     }
 }
 
-void matrix_invert()
+void framebuffer_invert()
 {
     for (uint8_t i = 0; i < 8; i++)
     {

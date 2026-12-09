@@ -17,7 +17,9 @@ CFLAGS = $(CPU) \
          -DSTM32F103xB \
          -ICMSIS/Core/CMSIS/Core/Include \
          -ICMSIS/Device/Include \
-         -Idrivers/matrix
+         -Idrivers/matrix \
+         -Idrivers/timer \
+         -Ianimation
 
 LDFLAGS = $(CPU) \
           -Tlinker/stm32f103c8.ld \
@@ -30,7 +32,8 @@ LDFLAGS = $(CPU) \
 SRC = src/main.c \
       src/runtime.c \
       drivers/matrix/matrix.c \
-      src/timer.c \
+      drivers/timer/timer.c \
+      animation/animation.c \
       CMSIS/Device/Source/Templates/system_stm32f1xx.c \
       CMSIS/Device/Source/Templates/gcc/startup_stm32f103xb.s
 

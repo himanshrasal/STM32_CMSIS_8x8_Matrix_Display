@@ -1,4 +1,5 @@
-#include "stm32f103xb.h"
+#include <stm32f103xb.h>
+#include "timer.h"
 #include "matrix.h"
 
 static uint8_t col = 0;
@@ -12,6 +13,8 @@ void TIM2_IRQHandler(void)
 
         matrix_scan_col(col);
         col = (col + 1) & 7;
+
+        system_ms++;
     }
 }
 

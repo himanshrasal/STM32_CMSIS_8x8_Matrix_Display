@@ -1,17 +1,12 @@
-#include "stm32f103xb.h"
+#include <stm32f103xb.h>
+#include <stdint.h>
 #include "matrix.h"
 #include "timer.h"
+#include "animation.h"
 
 int main(void)
 {
-
-    // Enable GPIOC clock
-    RCC->APB2ENR |= RCC_APB2ENR_IOPCEN;
-
-    // Configure PC13 as general-purpose push-pull output, 2 MHz
-    GPIOC->CRH &= ~(0xFU << 20);
-    GPIOC->CRH |= (0x2U << 20);
-
+    // timer setup
     __disable_irq();
 
     SCB->VTOR = 0x08000000UL;
@@ -19,31 +14,34 @@ int main(void)
     __ISB();
 
     matrix_init();
-    matrix_clear();
-    matrix_invert();
+    framebuffer_clear();
+    framebuffer_invert();
 
     timer_init();
 
-    __enable_irq();
+    __enable_irq(); // enable timer isr
+
+    // temporary animation
+    static const animationFrame tempAnimationFrames[] = {
+        {.frame = {
+             0b11111111,
+             0b11111111,
+             0b11111111,
+             0b11111111,
+             0b11111111,
+             0b11111111,
+             0b11111111,
+             0b11111111},
+         .durationms = 1000},
+        {.frame = {0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000, 0b00000000}, .durationms = 1000}};
+
+    static const animation tempAnimation = {.frames = tempAnimationFrames, .frame_count = sizeof(tempAnimationFrames) / sizeof(tempAnimationFrames[0])};
+
+    set_animation(&tempAnimation, 1);
+    start_animation();
 
     while (1)
     {
-
-        for (uint8_t i = 0; i < 8; i++)
-        {
-            matrix_clear();
-            matrix_set_pixel(i, i, 1);
-
-            for (uint32_t j = 0; j <= 0xFFFF; j++)
-                ;
-        }
-        for (uint8_t i = 6; i > 0; i--)
-        {
-            matrix_clear();
-            matrix_set_pixel(i, i, 1);
-
-            for (uint32_t j = 0; j <= 0xFFFF; j++)
-                ;
-        }
+        update_animation();
     }
 }
