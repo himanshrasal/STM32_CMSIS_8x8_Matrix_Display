@@ -1,0 +1,16 @@
+
+# Build artifacts
+build/
+
+# Editor files
+*.swp
+*.swo
+*~
+
+# Compiled objects
+*.o
+*.d
+
+.vscode/*
+!.vscode/c_cpp_properties.json
+!.vscode/settings.json

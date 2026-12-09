@@ -1,0 +1,20 @@
+{
+    "configurations": [
+        {
+            "name": "BluePill",
+            "compilerPath": "/usr/bin/arm-none-eabi-gcc",
+            "intelliSenseMode": "gcc-arm",
+            "cStandard": "c23",
+            "includePath": [
+                "${workspaceFolder}/CMSIS/Core/CMSIS/Core/Include",
+                "${workspaceFolder}/CMSIS/Device/Include",
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/drivers/matrix"
+            ],
+            "defines": [
+                "STM32F103xB"
+            ]
+        }
+    ],
+    "version": 4
+}
