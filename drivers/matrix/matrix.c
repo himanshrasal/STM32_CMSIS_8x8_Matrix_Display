@@ -4,7 +4,7 @@
 
 /* 74HC595 connections */
 #define SR_DS (1U << 0)     // PB0
-#define SR_LATCH (1U << 1)  // PB1
+#define SR_LATCH (1U << 11) // PB11
 #define SR_CLOCK (1U << 10) // PB10
 
 static uint8_t framebuffer[8][4];
@@ -18,12 +18,12 @@ static uint8_t framebuffer[8][4];
 
 void matrix_init()
 {
-    // setup clock
+    // port setup clock
     RCC->APB2ENR |= RCC_APB2ENR_IOPAEN | RCC_APB2ENR_IOPBEN;
 
-    GPIOA->CRL = 0x22222222u;                     // enable port a 0-7
-    GPIOB->CRL = (GPIOB->CRL & ~0xFFU) | 0x22U;   // enable port b 0-1
-    GPIOB->CRH = (GPIOB->CRH & ~0xF00U) | 0x200U; // enable port b 10
+    GPIOA->CRL = 0x22222222u;                       // enable port a 0-7
+    GPIOB->CRL = (GPIOB->CRL & ~0xFU) | 0x2U;       // enable PB0 only (leaves PB1 untouched)
+    GPIOB->CRH = (GPIOB->CRH & ~0xFF00U) | 0x2200U; // enable PB10 and PB11
 
     // clear port a
     GPIOA->BRR = 0xFFU;

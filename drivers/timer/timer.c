@@ -63,3 +63,10 @@ void timer_init(void)
 
     TIM2->CR1 = TIM_CR1_CEN;
 }
+
+void delay_ms(uint32_t ms){
+    uint32_t start = system_ms;
+    while((system_ms - start) < ms){
+        __NOP();
+    }
+}

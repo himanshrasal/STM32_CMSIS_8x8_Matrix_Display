@@ -6,16 +6,19 @@
                 "${workspaceFolder}/**",
                 "${workspaceFolder}/CMSIS/Core/CMSIS/Core/Include",
                 "${workspaceFolder}/CMSIS/Device/Include",
+                "${workspaceFolder}/drivers/battery",
                 "${workspaceFolder}/drivers/matrix",
                 "${workspaceFolder}/drivers/timer",
-                "${workspaceFolder}/animation"
+                "${workspaceFolder}/drivers/usart",
+                "${workspaceFolder}/animation",
+                "${workspaceFolder}/animation/animations"
             ],
             "defines": [
                 "STM32F103xB"
             ],
             "compilerPath": "/usr/bin/arm-none-eabi-gcc",
             "cStandard": "gnu23",
-            "intelliSenseMode": "gcc-arm"
+            "intelliSenseMode": "linux-gcc-arm"
         }
     ],
     "version": 4

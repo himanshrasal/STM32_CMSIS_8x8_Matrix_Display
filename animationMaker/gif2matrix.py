@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import argparse
@@ -136,8 +135,19 @@ def main():
     )
 
     parser.add_argument("input", type=Path)
-    parser.add_argument("-o", "--output", type=Path)
-    parser.add_argument("-n", "--name", default="convertedAnimation")
+    parser.add_argument(
+        "-o",
+        "--output-dir",
+        type=Path,
+        default=Path("."),
+        help="Output directory for generated .h file (default: current directory)",
+    )
+    parser.add_argument(
+        "-n",
+        "--name",
+        default=None,
+        help="C identifier / output stem (default: input filename)",
+    )
 
     parser.add_argument(
         "--fit",
@@ -157,7 +167,8 @@ def main():
     if args.gamma <= 0:
         raise SystemExit("Gamma must be greater than zero.")
 
-    name = c_identifier(args.name)
+    raw_name = args.name if args.name is not None else args.input.stem
+    name = c_identifier(raw_name)
 
     frames = load_animation(args.input, args.fit, args.gamma)
 
@@ -165,12 +176,13 @@ def main():
         raise SystemExit("No frames found.")
 
     code = (
-        '#pragma once\n'
+        "#pragma once\n"
         '#include "animation.h"\n\n'
         + generate_c(frames, name)
     )
 
-    output_path = args.output or Path(f"{name}.h")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = args.output_dir / f"{name}.h"
     output_path.write_text(code)
 
     total_duration = sum(duration for _, duration in frames)
